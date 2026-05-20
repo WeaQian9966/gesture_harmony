@@ -1,0 +1,148 @@
+
+                   GESTURE CALIBRATION - QUICK START                        
+
+WHAT IT DOES
+
+Records real-world distance metrics from your hand gestures to find optimal
+detection thresholds. No more "all gestures detected as open hand"!
+
+QUICK START (3 steps)
+
+
+1. START CALIBRATION
+   $ python3 calibrate_gestures.py
+
+2. RECORD SAMPLES (for each gesture)
+ Press 1 (for Thumbs Up) or 2-5 for other gestures   
+ Make the gesture in front of camera   
+ Press SPACE to record sample (do this 15-20 times)   
+ Move hand to different positions/angles between samples   
+
+3. VIEW RESULTS
+ Press 's' to see statistics in terminal   
+ Look at the min/max/mean values   
+ These tell you the right thresholds!   
+
+EXAMPLE WORKFLOW
+
+
+$ python3 calibrate_gestures.py
+[Press 1 for Thumbs Up]
+[Make thumbs up gesture]
+[Press SPACE 20 times, moving hand between each press]
+[Press 's' to see statistics]
+
+Output shows:
+  thumb_extension: min=0.080 max=0.120 mean=0.095 std=0.012
+  
+  Your thumbs are typically 0.095 units ..........012)extended (
+
+[Repeat for Peace, Fist, Open Hand, Pinch]
+
+KEYBOARD CONTROLS
+
+1-5        Select gesture (1=Thumbs Up, 2=Peace, 3=Fist, 4=Open, 5=Pinch)
+SPACE      Record sample for selected gesture
+s          Print statistics to terminal
+a          Show analysis in pop-up window
+c          Clear all data
+q          Quit
+
+WHAT THE OUTPUT MEANS
+
+
+For "Thumbs Up" with 20 samples:
+  thumb_extension: min=0.080 max=0.120 mean=0.095 std=0.012
+
+ min (0.080): Smallest thumb extension you made
+ max (0.120): Largest thumb extension you made
+ mean (0.095): Average thumb extension (USE THIS)
+ std (0.012):            standard deviation)Variation (
+
+APPLY CALIBRATION
+
+
+1. Note the mean values for each gesture from statistics
+2. Open gesture_detector.py (lines 84-86)
+3. Update thresholds:
+
+   Current values:
+   EXTENDED_THRESHOLD = 0.07
+   CURLED_THRESHOLD = 0.035
+
+   Your calibrated values (example):
+   EXTENDED_THRESHOLD = 0.09  # From thumbs_up mean
+   CURLED_THRESHOLD = 0.025   # From fist mean
+
+4. Test with: python3 main.py
+
+EXAMPLE DATA (after collecting 50 samples)
+
+
+Thumbs Up (15 samples):
+  thumb_extension:     mean=0.095  std=0.012
+  index_extension:     mean=0.025  std=0.008
+  middle_extension:    mean=0.020  std=0.006
+ threshold: EXTENDED > 0.09, CURLED < 0.03
+
+Peace (18 samples):
+  index_extension:     mean=0.095  std=0.011
+  middle_extension:    mean=0.088  std=0.013
+  index_middle_dist:   mean=0.068  std=0.010
+ threshold: INDEX > 0.08, MIDDLE > 0.08, SPREAD > 0.06
+
+Fist (12 samples):
+  thumb_extension:     mean=0.035  std=0.008
+  index_extension:     mean=0.022  std=0.006
+  middle_extension:    mean=0.018  std=0.005
+ threshold: ALL < 0.03
+
+Open Hand (20 samples):
+  thumb_extension:     mean=0.105  std=0.011
+  index_extension:     mean=0.102  std=0.012
+  middle_extension:    mean=0.100  std=0.010
+  ring_extension:      mean=0.098  std=0.011
+  pinky_extension:     mean=0.095  std=0.012
+  index_middle_dist:   mean=0.075  std=0.012
+ threshold: ALL > 0.09, SPREAD > 0.07
+
+Pinch (16 samples):
+  thumb_index_dist:    mean=0.032  std=0.006
+  middle_extension:    mean=0.085  std=0.010
+ threshold: THUMB-INDEX < 0.035, MIDDLE > 0.08
+
+FILES GENERATED
+
+gesture_samples/samples.json    - Complete data (readable)
+gesture_samples/samples.csv     - Excel format (importable)
+
+You can:
+ Open samples.csv in Excel
+ Plot metrics against time
+ Find gesture-specific thresholds
+ Back up data before re-running
+
+TROUBLESHOOTING
+
+
+Q: No hand detected
+A: Move closer, check lighting, ensure hand is in frame
+
+Q: Statistics very high (0.05-0.20 std dev)
+A: Record more carefully - perform gestures more consistently
+
+Q: Can't distinguish two gestures
+A: Record more samples, look for metrics that separate them
+
+Q: Threshold still wrong after calibration
+A: Collect more samples from failing gesture, compare metrics
+
+NEXT STEPS
+
+1. python3 calibrate_gestures.py
+2. Collect 15-30 samples for each of 5 gestures
+3. Press 's' to review statistics
+4. Update gesture_detector.py with mean values
+5. python3 main.py to test
+
+For detailed guide: see CALIBRATION.md
