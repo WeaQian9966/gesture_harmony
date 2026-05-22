@@ -128,7 +128,7 @@ class GestureDetector:
             return 'peace'
         
         # === OPEN HAND (Generic - Check Last) ===
-        if (d_thumb > EXTENDED and d_index > EXTENDED and
+        if (d_thumb > 0.05 and d_index > EXTENDED and
             d_middle > EXTENDED and d_ring > EXTENDED and
             d_pinky > EXTENDED):
             return 'open_hand'
